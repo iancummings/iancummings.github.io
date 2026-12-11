@@ -1,0 +1,46 @@
+:toc: left
+:toclevels: 5
+:toc-title: Contents
+:sectnums:
+:sectnumlevels: 7
+
+// :stylesheet: gv.css
+:imagesdir: ../images
+
+= Epson ET-8550
+
+|====
+| Name | EPSONA9456E
+| Serial number | * X 8 8 G 1 1 5 0 7 5 *
+| Password | 96573037
+| Ip Address | 192.168.1.55 (was .1.154)
+| MAC address | D4:80:8B:A9:45:6E
+| hosts table name | et8550
+|====
+
+== Help
+=== Epson
+* link:https://epson.com/Support/Printers/All-In-Ones/ET-Series/Epson-ET-8550/s/SPT_C11CJ21201[Support / Printers / All-In-Ones / ET Series / Epson ET-8550]
+
+* link:https://support.epson.net/manu/red[Cybersecurity Enhancement Supplementary Guide] and link:security-manual.pdf[here]
+
+* link:https://epson.com/Support/Printers/All-In-Ones/ET-Series/Epson-ET-8550/s/SPT_C11CJ21201?review-filter=Windows+10+64-bit[Windows 10 64bit Resources page]
+* link:et-8550/ET8550_Lite_NA.exe[Drivers and Utilities Combo Package Installer]
+* link:et-8550/cpd59858.pdf[installation Guide]
+* link:https://epson.com/Support/Printers/All-In-Ones/ET-Series/Epson-ET-8550/s/SPT_C11CJ21201?review-filter=Windows+10+64-bit#video[videos]
+* link:https://epson.com/product-registration[registration]
+* link:https://epson.com/w/warranty[Warranty & Service Plan Verification]
+* link:https://epson.com/smart-panel-print-scan-app?utm_source=&utm_medium=van&utm_term=&utm_content=&utm_campaign=us-landing[Smart Panel Android App]
+* 
+
+==== Cashback
+
+==== Extended Warranty
+
+
+
+* pigment black is much better than dye black for documents needing black, but it's worse for colour photo printing than dye black.
+
+
+=== Borderless prints
+consider either the cost of replacing your printer after around a few thousand borderless prints, OR factor in the cost

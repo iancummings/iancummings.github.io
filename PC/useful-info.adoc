@@ -18,6 +18,10 @@ link:xps17.html[XPS 17 Info]
 * link:windows-11.html[Windows 11]
 * link:xcopy.html[Using xcopy]
 
+== Printers
+=== Epson ET-8550
+See link:epson-et8550.html[here]
+
 == Spinrite
 link:spinrite.html[Here]
 
