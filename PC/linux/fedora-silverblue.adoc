@@ -1,0 +1,29 @@
+:toc: left
+:toclevels: 5
+:toc-title: Contents
+:sectnums: all
+:sectnumlevels: 5
+
+:imagesdir: ./images
+
+= Fedora Silverblue
+
+== Updates
+
+
+from link:https://docs.fedoraproject.org/en-US/quick-docs/upgrading-fedora-offline/[fedoraproject.org]
+
+`dnf system-upgrade` command (embedded into DNF5 and a `dnf-plugin-system-upgrade` plugin for the DNF4 package manager ) is used to upgrade your system to the current release of Fedora Linux. For Fedora Silverblue and Fedora CoreOS, which use `rpm-ostree`, you may refer to link:https://coreos.github.io/rpm-ostree/administrator-handbook/[rpm-ostree documentation] for details.
+
+This is the recommended command-line upgrade method. It works as follows:
+
+Packages are downloaded while the system is running normally
+
+The system reboots into a special environment (implemented as a systemd target) to install them
+
+Upon completion, the system reboots into the new Fedora Linux release
+
+[source,bash]
+====
+$ sudo rpm-ostree upgrade --preview
+====

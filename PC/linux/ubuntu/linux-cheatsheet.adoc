@@ -1,0 +1,174 @@
+:toc: left
+:toclevels: 6
+:toc-title: Contents
+:numbered:
+
+:stylesheet: gv.css
+:imagesdir: ./images
+
+== Linux Cheatsheet
+
+=== Fresh Ubuntu Install
+==== Screen size
+==== Guest Additions
+For 20.04 use the Device menu, but for 18.04 you have to use an older version:
+
+*Installing Guest additions from the repositories*
+
+In case we have installed the OSE edition of Virtual Box from the repositories we can add the guest additions from the repositories in the guest. This will install guest additions matching the Virtual Box version as obtained from the repositories. It is not recommended to install these in newer releases of Virtual Box as obtained from the Oracle repository (see below).
+
+Alternatively we can install the package `virtualbox-guest-additions-iso` in the host Ubuntu.
+
+ $ sudo apt-get install virtualbox-guest-additions-iso
+
+The .iso file with an image of the OSE edition of the guest additions CD will install in the host directory `/usr/share/virtualbox/VBoxGuestAdditions.iso`. Mount this .iso file as a CD in your virtual machine's settings. In the guest you will then have access to a CD-ROM with the installer.
+
+
+
+==== Clipboard to/from host
+VB Menu: Machine/Settings/general/Advanced
+
+==== Edit PATH
+
+Edit .bashrc in your home directory and add the following line:
+
+ export PATH="/path/to/dir:$PATH"
+
+You will need to source your `.bashrc` or logout/login (or restart the terminal) for the changes to take effect. To source your `.bashrc`, simply type
+
+ $ source ~/.bashrc
+
+==== Display
+
+===== Change the resolution or orientation of the screen
+You can change how big (or how detailed) things appear on the screen by changing the screen resolution. You can change which way up things appear (for example, if you have a rotating display) by changing the rotation.
+
+1. Open the Activities overview and start typing Displays.
+
+1. Click Displays to open the panel.
+
+1. If you have multiple displays and they are not mirrored, you can have different settings on each display. Select a display in the preview area.
+
+1. Select the orientation, resolution or scale, and refresh rate.
+
+1. Click Apply. The new settings will be applied for 20 seconds before reverting back. That way, if you cannot see anything with the new settings, your old settings will be automatically restored. If you are happy with the new settings, click Keep Changes.
+
+==== Network Access
+
+==== Mounting Foreign Filesystems
+We basically have to use CIFS protocol. Here's an example:
+
+`$ sudo mount -o domain=one,username=ianc,password="password" -t cifs //10.162.64.133/views $HOME/mnt`
+
+More specifically for write access:
+
+ $ sudo mount -t cifs -o username=ianc,password="*************",
+ uid=$(id -u),gid=$(id -g)
+ //path/to/fileshare
+ local-mnt/
+ 
+ $ sudo mount -t cifs -o username=ianc,password="***********",uid=$(id -u),gid=$(id -g) //10.162.64.133/shared /mnt/xfer
+
+==== Editors
+
+===== VSCode
+??
+
+===== vi
+
+----
+To move your cursor:
+H = Left, J = Up, K = Down, L = Right
+
+Once you have your cursor positioned you can delete text as follows:
+x Deletes the character under the cursor
+X Deletes the character before the cursor
+dw Deletes from the cursor to the next word
+dd Deletes the line the cursor is on.
+
+To enter text, you can use one of the text entry modes.
+a Adds text to the right of the cursor
+A Adds text to the end of the current line
+i Adds text to the left of the cursor
+I Adds test to the beginin of the current line
+o Opens a new line below the current line and places you in text entry mode
+O Opens a new line Above the current line and places you in text entry mode
+
+To exit Text entry mode, and return to the Command mode, use Esc.
+
+To Undo changes: (A student favorite)
+u Undo the last command entered
+U Undo all changes to the ** current line**
+
+To Save/Quit: :w Writes (Saves) the file and remains open
+:wq Writes (Saves) the file and exits VI
+:q Quits (Exits) if you've made no changes
+:q! Quits (Exits) without saving changes
+ZZ Writes (Saves) the file and exits VI (same as :wq)
+----
+
+===== Backspace in insert mode in vi doesn't erase the character
+
+Here is the simplest solution.
+Open a terminal, go to home directory and type
+
+ vi .vimrc
+ 
+NOTE: maybe use `.exrc` instead
+ 
+a new file open now add these lines to the file and exit by saving
+
+ $ set nocompatible
+ $ set backspace=2
+
+
+==== Tips
+ 
+ Copy a file to the clipboard:
+ 
+ $ xclip -selection clipboard < ~/.ssh/id_rsa.pub
+ 
+ sq 2000
+ 
+gvadmin@VB-ubuntu-18:~/work$
+
+ sudo mount -t cifs //10.36.groups/Interfaces/Projets/Tools $HOME/mnt/toolchain -o user=ianc,domain=One
+
+Password for ianc@//10.36.40.126/groups/Interfaces/Projets/Tools:  *************
+
+
+==== Marvell toolchains
+
+Two separate toolchains must be installed: +
+
+The following toolchain is used only for u-boot compilation :  \\ca-ops-data\groups\Interfaces\Projets\Tools\Marvell\Toolchain\armv7-marvell-linux-gnueabi-hard-4.6.4_64K_i686_20160226.tar.bz2 
+The following toolchain is used for building all other packages : \\ca-ops-data\groups\Interfaces\Projets\Tools\Marvell\Toolchain\armv7-marvell-linux-gnueabihf-hard-5.2.1_i686_20151110.tar.xz
+
+$ sudo mkdir /opt/marvell
+$ sudo tar xvf armv7-marvell-linux-gnueabi-hard-4.6.4_64K_i686_20160226.tar.bz2 -C /opt/marvell/
+$ sudo tar xvf armv7-marvell-linux-gnueabihf-hard-5.2.1_i686_20151110.tar.xz -C /opt/marvell/
+
+$ sudo apt install subversion          # for gdb pretty-print
+
+Git LFS
+
+The FPGA git repository requires the Git LFS module to be installed in your local Git installation.
+
+Follow the guide from the Github's project page. From the Quick Install section of the PackageCloud.io install link:
+
+Git LFS quick install
+$ curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash
+$ sudo apt-get install git-lfs                 # This part is missing from the guide
+$ git lfs install
+
+the two toolchain files required are 
+
+* rmv7-marvell-linux-gnueabi-hard_i686_64K_Dev_20131002.tar.bz2
+* armv7-marvell-linux-gnueabihf-hard-5.2.1_i686_20151110.xz
+
+sudo nano /etc/resolv.conf
+was
+nameserver 127.0.0.53
+options edns0
+search Research.Quantel
+

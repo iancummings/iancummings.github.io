@@ -1,0 +1,71 @@
+:toc: left
+:toclevels: 5
+:toc-title: Contents
+:sectnums: all
+:sectnumlevels: 5
+
+:imagesdir: ./images
+
+= Linux Mint
+
+=== System
+* 60GB
+* 6GB
+* 4 CPUs
+
+== SSH Keys (for remote access)
+Look up Phabrix notes
+
+
+== Install Apps
+
+=== Brave
+See link:https://brave.com/linux/[here]
+
+sudo apt update +
+sudo apt install brave-browser +
+
+if not then
+
+sudo apt install curl +
+sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
+ +
+
+or
+
+curl -fsS https://dl.brave.com/install.sh | sh
+
+ 
+
+
+=== Printer
+==== Epson Et-8550
+
+See link:https://epson.com/Support/Printers/All-In-Ones/ET-Series/Epson-ET-8550/s/SPT_C11CJ21201?review-filter=Linux[here]
+
+
+===== basic text
+===== colour photos etc
+
+=== LibreOffice
+Already installed
+
+=== Zoom
+Works ok, get .deb file from zoom website and install
+
+$ sudo apt install ./zoom_amd64.deb
+
+Haven't checked microphone / speaker operation
+
+
+
+=== Sync
+Needs investigating:
+https://www.sync.com/blog/introducing-sync-for-linux-your-files-your-tools
+
+https://help.sync.com/hc/en-us/articles/56223914702483-Set-up-Sync-as-an-automatically-mounted-drive-on-Linux
+
+
+=== Extras
+* Htop +
+* CTRL/ALT/T for terminal (built-in)

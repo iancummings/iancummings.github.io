@@ -1,0 +1,20 @@
+:toc: left
+:toclevels: 5
+:toc-title: Contents
+:sectnums:
+:sectnumlevels: 7
+
+// :stylesheet: gv.css
+:imagesdir: ../images
+
+= Rufus
+
+== Create Linux bootable ISO
+Partition scheme MBR, target BIOS or EUFI
+
+FAT32, cluster 8192
+Quick format
+create extended label
+
+Use ISO rather than DD
+

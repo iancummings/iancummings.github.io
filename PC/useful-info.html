@@ -441,18 +441,38 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toctitle">Contents</div>
 <ul class="sectlevel1">
 <li><a href="#xps17">1. XPS17</a></li>
-<li><a href="#windowstm">2. Windows<sup>TM</sup></a></li>
-<li><a href="#printers">3. Printers</a>
+<li><a href="#gillis-hp-laptop">2. Gilli&#8217;s HP Laptop</a></li>
+<li><a href="#xgv-laptop">3. XGV Laptop</a></li>
+<li><a href="#rufus">4. Rufus</a></li>
+<li><a href="#virtualbox">5. VirtualBox</a></li>
+<li><a href="#windowstm">6. Windows<sup>TM</sup></a></li>
+<li><a href="#cdex-settings">7. CDEx Settings</a>
 <ul class="sectlevel2">
-<li><a href="#epson-et-8550">3.1. Epson ET-8550</a></li>
+<li><a href="#summary">7.1. Summary</a>
+<ul class="sectlevel3">
+<li><a href="#audiobooks">7.1.1. Audiobooks</a></li>
+<li><a href="#music-general">7.1.2. Music (General)</a></li>
+<li><a href="#music-high-quality">7.1.3. Music (High Quality)</a></li>
 </ul>
 </li>
-<li><a href="#spinrite">4. Spinrite</a></li>
-<li><a href="#browsers">5. Browsers</a></li>
-<li><a href="#dropbox">6. Dropbox</a>
+</ul>
+</li>
+<li><a href="#printers">8. Printers</a>
 <ul class="sectlevel2">
-<li><a href="#ignore-a-file-or-folder">6.1. Ignore a file or folder</a></li>
-<li><a href="#restore-syncing">6.2. Restore Syncing</a></li>
+<li><a href="#epson-et-8550">8.1. Epson ET-8550</a></li>
+</ul>
+</li>
+<li><a href="#spinrite">9. Spinrite</a></li>
+<li><a href="#browsers">10. Browsers</a></li>
+<li><a href="#dropbox">11. Dropbox</a>
+<ul class="sectlevel2">
+<li><a href="#ignore-a-file-or-folder">11.1. Ignore a file or folder</a></li>
+<li><a href="#restore-syncing">11.2. Restore Syncing</a></li>
+</ul>
+</li>
+<li><a href="#miscellaneous">12. Miscellaneous</a>
+<ul class="sectlevel2">
+<li><a href="#hash-of-file-on-windows">12.1. Hash of file on Windows</a></li>
 </ul>
 </li>
 </ul>
@@ -468,7 +488,35 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="windowstm"><a class="anchor" href="#windowstm"></a>2. Windows<sup>TM</sup></h2>
+<h2 id="gillis-hp-laptop"><a class="anchor" href="#gillis-hp-laptop"></a>2. Gilli&#8217;s HP Laptop</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="xgv-laptop"><a class="anchor" href="#xgv-laptop"></a>3. XGV Laptop</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="rufus"><a class="anchor" href="#rufus"></a>4. Rufus</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>See <a href="rufus.html">here</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="virtualbox"><a class="anchor" href="#virtualbox"></a>5. VirtualBox</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>See <a href="vb-index.html">here</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="windowstm"><a class="anchor" href="#windowstm"></a>6. Windows<sup>TM</sup></h2>
 <div class="sectionbody">
 <div class="ulist">
 <ul>
@@ -486,10 +534,80 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="printers"><a class="anchor" href="#printers"></a>3. Printers</h2>
+<h2 id="cdex-settings"><a class="anchor" href="#cdex-settings"></a>7. CDEx Settings</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>What Each VBR Number Produces</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>VBR Setting	Typical Average Bitrate	Legacy LAME Preset	Best Use Case
+VBR 0	~240–248 kbps	--preset extreme	Archiving or critical listening on high-end audio gear
+VBR 1	~214–220 kbps	—	Near-maximum quality with slightly smaller files than V0
+VBR 2	~185–190 kbps	--preset standard	Recommended sweet spot: Virtually indistinguishable from the original CD for most listeners
+VBR 3	~166–170 kbps	--r3mix	High-quality everyday listening while saving a bit more space
+VBR 4	~145–160 kbps	--preset medium	Portable devices or noisy environments (like commuting)
+VBR 5	~121–130 kbps	—	Casual listening when storage space is tight
+VBR 6	~104–120 kbps	—	Acceptable quality for basic portable playback
+VBR 7–9	~70–93 kbps	—	Spoken word, podcasts, or audiobooks (music will sound noticeably compressed and lose high frequencies)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In CDex&#8217;s encoder tab, you will see two separate quality dropdowns that are easy to confuse:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>VBR Quality (0–9): Controls the target bitrate/sound quality of the audio (listed above).</p>
+</li>
+<li>
+<p>Quality (q=0 to q=9): Controls the algorithm speed/precision. Leaving this at High (q=2) or Normal (q=5) works best; setting q=0 makes encoding much slower without an audible benefit.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For general music ripping, VBR 2 paired with VBR-New (or VBR-MTRH) gives the best balance of transparency and file size.</p>
+</div>
+<div class="sect2">
+<h3 id="summary"><a class="anchor" href="#summary"></a>7.1. Summary</h3>
+<div class="sect3">
+<h4 id="audiobooks"><a class="anchor" href="#audiobooks"></a>7.1.1. Audiobooks</h4>
+
+</div>
+<div class="sect3">
+<h4 id="music-general"><a class="anchor" href="#music-general"></a>7.1.2. Music (General)</h4>
+
+</div>
+<div class="sect3">
+<h4 id="music-high-quality"><a class="anchor" href="#music-high-quality"></a>7.1.3. Music (High Quality)</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>VBR Quality: VBR 0 (maximizes bitrate up to 320 kbps during complex horn sections and cymbal decays)</p>
+</li>
+<li>
+<p>VBR Method: VBR-New (faster and uses LAME&#8217;s improved psychoacoustic model)</p>
+</li>
+<li>
+<p>Quality: High (q=2)</p>
+</li>
+<li>
+<p>Mode: Joint Stereo (preserves full stereo separation while efficiently allocating bits to shared center-channel instruments like bass and drums)</p>
+</li>
+<li>
+<p>Bitrate Min / Max: 192 kbps (Min) and 320 kbps (Max)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="printers"><a class="anchor" href="#printers"></a>8. Printers</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="epson-et-8550"><a class="anchor" href="#epson-et-8550"></a>3.1. Epson ET-8550</h3>
+<h3 id="epson-et-8550"><a class="anchor" href="#epson-et-8550"></a>8.1. Epson ET-8550</h3>
 <div class="paragraph">
 <p>See <a href="epson-et8550.html">here</a></p>
 </div>
@@ -497,7 +615,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="spinrite"><a class="anchor" href="#spinrite"></a>4. Spinrite</h2>
+<h2 id="spinrite"><a class="anchor" href="#spinrite"></a>9. Spinrite</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p><a href="spinrite.html">Here</a></p>
@@ -505,7 +623,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="browsers"><a class="anchor" href="#browsers"></a>5. Browsers</h2>
+<h2 id="browsers"><a class="anchor" href="#browsers"></a>10. Browsers</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p><a href="browsers.html">Here</a></p>
@@ -513,10 +631,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="dropbox"><a class="anchor" href="#dropbox"></a>6. Dropbox</h2>
+<h2 id="dropbox"><a class="anchor" href="#dropbox"></a>11. Dropbox</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="ignore-a-file-or-folder"><a class="anchor" href="#ignore-a-file-or-folder"></a>6.1. Ignore a file or folder</h3>
+<h3 id="ignore-a-file-or-folder"><a class="anchor" href="#ignore-a-file-or-folder"></a>11.1. Ignore a file or folder</h3>
 <div class="paragraph">
 <p>(from <a href="https://help.dropbox.com/sync/ignored-files" class="bare">https://help.dropbox.com/sync/ignored-files</a>)</p>
 </div>
@@ -537,7 +655,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="restore-syncing"><a class="anchor" href="#restore-syncing"></a>6.2. Restore Syncing</h3>
+<h3 id="restore-syncing"><a class="anchor" href="#restore-syncing"></a>11.2. Restore Syncing</h3>
 <div class="listingblock">
 <div class="content">
 <pre>Clear-Content -Path 'C:\Users\yourname\Dropbox(Personal)\YourFileName.pdf' -Stream com.dropbox.ignored</pre>
@@ -546,10 +664,21 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="miscellaneous"><a class="anchor" href="#miscellaneous"></a>12. Miscellaneous</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="hash-of-file-on-windows"><a class="anchor" href="#hash-of-file-on-windows"></a>12.1. Hash of file on Windows</h3>
+<div class="paragraph">
+<p>certutil -hashfile "C:\Users\YourName\Downloads\file.zip" SHA256</p>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-23 10:12:11 UTC
+Last updated 2026-12-22 10:27:22 UTC
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>

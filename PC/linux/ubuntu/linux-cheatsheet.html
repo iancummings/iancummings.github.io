@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge"><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 1.5.5.dev">
+<title>Linux Cheatsheet</title>
+<style>
+/* Asciidoctor default stylesheet | MIT License | http://asciidoctor.org */
+
+/* @import url(https://fonts.googleapis.com/css?family=Ubuntu); */
+@import "asciidoctor.css"; /* Default asciidoc style framework - important */
+
+/* CUSTOMISATIONS */
+/* Change the values in root for quick customisation. If you want even more fine grain... venture further. */
+
+:root{
+--maincolor:#FFFFFF;
+--primarycolor:#5e187b;
+--secondarycolor:#6d3b8f;
+--tertiarycolor: #4c0864;
+--sidebarbackground:#CCC;
+--linkcolor:#b71c1c;
+--linkcoloralternate:#f44336;
+--white:#FFFFFF;
+--black:#000000;
+--red:#FF0000;
+--green:#00FF00;
+--blue:#0000FF;
+--yellow:#FFFF00;
+--magenta:#FF00FF;
+--cyan:#00FFFF;
+--gvpurple:#5e187b;
+--gvpurple5percentlighter35:#711d95;
+--gvpurple10percentlighter40:#8122aa;
+--gvpurple15percentlighter45:#9226c0;
+}
+
+/*
+--primarycolor:#61116A;
+--secondarycolor:#B97CC1;
+--tertiarycolor: #5E187B;
+*/
+
+/*
+=       <title>
+==      <H2>
+=== <H3>
+*/
+
+/* Text styles */
+body{font-family: "Arial",sans-serif;}
+
+h1,h2{font-weight:600;color:var(--gvpurple) !important;font-family:"Arial",sans-serif;}
+h3,h4,h5,h6{font-weight:600;color:var(--gvpurple);font-family: "Arial",sans-serif;}
+.title{color:(--yellow) !important;font-family:"Arial",sans-serif;font-style: normal; font-weight: normal;}
+p{font-family: "Arial",sans-serif !important}
+code{background-color: #999;}
+
+/* Table styles */
+th{background-color: var(--gvpurple15percentlighter45);color:var(--white) !important;}
+tr:nth-child(even) {background-color: #f2f2f2;}
+
+a{color:var(--gvpurple5percentlighter35);}
+a:hover,a:focus{color:var(--gvpurple15percentlighter45)}
+
+/* #toc.toc2{background-color:#2C001E;color:white;} */
+#toc.toc2{color:var(--yellow);}
+#toctitle{color:var(--gvpurple5percentlighter35);}
+
+.quoteblock blockquote:before{color:var(--gvpurple15percentlighter45);}
+
+/* Responsiveness fixes */
+video {
+  max-width: 100%;
+}
+
+@media all and (max-width: 600px) {
+table {
+  width: 55vw!important;
+  font-size: 3vw;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.3/css/font-awesome.min.css">
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<div id="toc" class="toc2">
+<div id="toctitle">Contents</div>
+<ul class="sectlevel1">
+<li><a href="#truelinux-cheatsheet">1. Linux Cheatsheet</a>
+<ul class="sectlevel2">
+<li><a href="#trueuseful-commands">1.1. Useful Commands</a></li>
+<li><a href="#truefile-managers">1.2. File managers</a></li>
+<li><a href="#truebuild-vm-for-sq2000">1.3. Build VM for sQ2000</a>
+<ul class="sectlevel3">
+<li><a href="#truecommands">1.3.1. commands</a></li>
+</ul>
+</li>
+<li><a href="#truefresh-ubuntu-install">1.4. Fresh Ubuntu Install</a>
+<ul class="sectlevel3">
+<li><a href="#truescreen-size">1.4.1. Screen size</a></li>
+<li><a href="#trueguest-additions">1.4.2. Guest Additions</a></li>
+<li><a href="#truechange-hostname">1.4.3. Change hostname</a></li>
+<li><a href="#trueclipboard-to-from-host">1.4.4. Clipboard to/from host</a></li>
+<li><a href="#trueedit-path">1.4.5. Edit PATH</a></li>
+<li><a href="#truedisplay">1.4.6. Display</a>
+<ul class="sectlevel4">
+<li><a href="#truechange-the-resolution-or-orientation-of-the-screen">Change the resolution or orientation of the screen</a></li>
+</ul>
+</li>
+<li><a href="#truenetwork-access">1.4.7. Network Access</a></li>
+<li><a href="#truemounting-foreign-filesystems">1.4.8. Mounting Foreign Filesystems</a></li>
+<li><a href="#trueeditors">1.4.9. Editors</a>
+<ul class="sectlevel4">
+<li><a href="#truevscode">VSCode</a></li>
+<li><a href="#truevi">vi</a></li>
+<li><a href="#truebackspace-in-insert-mode-in-vi-doesn-t-erase-the-character">Backspace in insert mode in vi doesn&#8217;t erase the character</a></li>
+</ul>
+</li>
+<li><a href="#truetips">1.4.10. Tips</a></li>
+<li><a href="#truemarvell-toolchains">1.4.11. Marvell toolchains</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="truelinux-cheatsheet"><a class="anchor" href="#truelinux-cheatsheet"></a>1. Linux Cheatsheet</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="trueuseful-commands"><a class="anchor" href="#trueuseful-commands"></a>1.1. Useful Commands</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Device space used<br>
+<code>df -h</code>(uman-readable)</p>
+</li>
+<li>
+<p>Disk usage by folder<br>
+<code>du -h</code>(uman-readable)</p>
+</li>
+<li>
+<p>grep recursively<br>
+$ grep -r "texthere" .</p>
+</li>
+<li>
+<p>find<br>
+$ find / -iname &lt;filename&gt;
+(iname means case insensitive)
+To remove read permission reports
+$ fine / -iname &lt;filename&gt; -print 2&gt;/dev/null</p>
+</li>
+<li>
+<p>Show running processes<br>
+$ ps aux</p>
+</li>
+<li>
+<p>command shell <code>history</code>
+CTRL-R and then type chars, right arrow to presnt as normal command</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="truefile-managers"><a class="anchor" href="#truefile-managers"></a>1.2. File managers</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>xfe?</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="truebuild-vm-for-sq2000"><a class="anchor" href="#truebuild-vm-for-sq2000"></a>1.3. Build VM for sQ2000</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://mtlstash.gv.grassvalley.com/projects/LTPP/repos/armada-env/browse/README.md" class="bare">https://mtlstash.gv.grassvalley.com/projects/LTPP/repos/armada-env/browse/README.md</a></p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="truecommands"><a class="anchor" href="#truecommands"></a>1.3.1. commands</h4>
+<div class="paragraph">
+<p>cd ~/work
+. ./setenv powerplay
+sudo source ctrd-xip-env/setenv</p>
+</div>
+<div class="paragraph">
+<p>brupdate all</p>
+</div>
+<div class="paragraph">
+<p>brmake</p>
+</div>
+<div class="paragraph">
+<p>mkimg or mkupg</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="truefresh-ubuntu-install"><a class="anchor" href="#truefresh-ubuntu-install"></a>1.4. Fresh Ubuntu Install</h3>
+<div class="sect3">
+<h4 id="truescreen-size"><a class="anchor" href="#truescreen-size"></a>1.4.1. Screen size</h4>
+
+</div>
+<div class="sect3">
+<h4 id="trueguest-additions"><a class="anchor" href="#trueguest-additions"></a>1.4.2. Guest Additions</h4>
+<div class="paragraph">
+<p>For 20.04 use the Device menu, but for 18.04 you have to use an older version:</p>
+</div>
+<div class="paragraph">
+<p><strong>Installing Guest additions from the repositories</strong></p>
+</div>
+<div class="paragraph">
+<p>In case we have installed the OSE edition of Virtual Box from the repositories we can add the guest additions from the repositories in the guest. This will install guest additions matching the Virtual Box version as obtained from the repositories. It is not recommended to install these in newer releases of Virtual Box as obtained from the Oracle repository (see below).</p>
+</div>
+<div class="paragraph">
+<p>Alternatively we can install the package <code>virtualbox-guest-additions-iso</code> in the host Ubuntu.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>$ sudo apt-get install virtualbox-guest-additions-iso</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The .iso file with an image of the OSE edition of the guest additions CD will install in the host directory <code>/usr/share/virtualbox/VBoxGuestAdditions.iso</code>. Mount this .iso file as a CD in your virtual machine&#8217;s settings. In the guest you will then have access to a CD-ROM with the installer.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="truechange-hostname"><a class="anchor" href="#truechange-hostname"></a>1.4.3. Change hostname</h4>
+<div class="paragraph">
+<p>The procedure to change the computer name on Ubuntu 18.04 LTS:</p>
+</div>
+<div class="paragraph">
+<p>Type the hostnamectl command :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>sudo hostnamectl set-hostname newNameHere</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Delete the old name and setup new name.
+Next Edit the /etc/hosts file:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>sudo nano /etc/hosts</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace any occurrence of the existing computer name with your new one.
+Reboot the system to changes take effect:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>sudo reboot</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="trueclipboard-to-from-host"><a class="anchor" href="#trueclipboard-to-from-host"></a>1.4.4. Clipboard to/from host</h4>
+<div class="paragraph">
+<p>VB Menu: Machine/Settings/general/Advanced</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="trueedit-path"><a class="anchor" href="#trueedit-path"></a>1.4.5. Edit PATH</h4>
+<div class="paragraph">
+<p>Edit .bashrc in your home directory and add the following line:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>export PATH="/path/to/dir:$PATH"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You will need to source your <code>.bashrc</code> or logout/login (or restart the terminal) for the changes to take effect. To source your <code>.bashrc</code>, simply type</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>$ source ~/.bashrc</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="truedisplay"><a class="anchor" href="#truedisplay"></a>1.4.6. Display</h4>
+<div class="sect4">
+<h5 id="truechange-the-resolution-or-orientation-of-the-screen"><a class="anchor" href="#truechange-the-resolution-or-orientation-of-the-screen"></a>Change the resolution or orientation of the screen</h5>
+<div class="paragraph">
+<p>You can change how big (or how detailed) things appear on the screen by changing the screen resolution. You can change which way up things appear (for example, if you have a rotating display) by changing the rotation.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the Activities overview and start typing Displays.</p>
+</li>
+<li>
+<p>Click Displays to open the panel.</p>
+</li>
+<li>
+<p>If you have multiple displays and they are not mirrored, you can have different settings on each display. Select a display in the preview area.</p>
+</li>
+<li>
+<p>Select the orientation, resolution or scale, and refresh rate.</p>
+</li>
+<li>
+<p>Click Apply. The new settings will be applied for 20 seconds before reverting back. That way, if you cannot see anything with the new settings, your old settings will be automatically restored. If you are happy with the new settings, click Keep Changes.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="truenetwork-access"><a class="anchor" href="#truenetwork-access"></a>1.4.7. Network Access</h4>
+
+</div>
+<div class="sect3">
+<h4 id="truemounting-foreign-filesystems"><a class="anchor" href="#truemounting-foreign-filesystems"></a>1.4.8. Mounting Foreign Filesystems</h4>
+<div class="paragraph">
+<p>We basically have to use CIFS protocol. Here&#8217;s an example:</p>
+</div>
+<div class="paragraph">
+<p><code>$ sudo mount -o domain=one,username=ianc,password="password" -t cifs //10.162.64.133/views $HOME/mnt</code></p>
+</div>
+<div class="paragraph">
+<p>More specifically for write access:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>$ sudo mount -t cifs -o username=ianc,password="*************",
+uid=$(id -u),gid=$(id -g)
+//path/to/fileshare
+local-mnt/</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>$ sudo mount -t cifs -o username=ianc,password="***********",uid=$(id -u),gid=$(id -g) //10.162.64.133/shared /mnt/xfer</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="trueeditors"><a class="anchor" href="#trueeditors"></a>1.4.9. Editors</h4>
+<div class="sect4">
+<h5 id="truevscode"><a class="anchor" href="#truevscode"></a>VSCode</h5>
+<div class="paragraph">
+<p>??</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="truevi"><a class="anchor" href="#truevi"></a>vi</h5>
+<div class="listingblock">
+<div class="content">
+<pre>To move your cursor:
+H = Left, J = Up, K = Down, L = Right
+
+Once you have your cursor positioned you can delete text as follows:
+x Deletes the character under the cursor
+X Deletes the character before the cursor
+dw Deletes from the cursor to the next word
+dd Deletes the line the cursor is on.
+
+To enter text, you can use one of the text entry modes.
+a Adds text to the right of the cursor
+A Adds text to the end of the current line
+i Adds text to the left of the cursor
+I Adds test to the beginin of the current line
+o Opens a new line below the current line and places you in text entry mode
+O Opens a new line Above the current line and places you in text entry mode
+
+To exit Text entry mode, and return to the Command mode, use Esc.
+
+To Undo changes: (A student favorite)
+u Undo the last command entered
+U Undo all changes to the ** current line**
+
+To Save/Quit: :w Writes (Saves) the file and remains open
+:wq Writes (Saves) the file and exits VI
+:q Quits (Exits) if you've made no changes
+:q! Quits (Exits) without saving changes
+ZZ Writes (Saves) the file and exits VI (same as :wq)</pre>
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="truebackspace-in-insert-mode-in-vi-doesn-t-erase-the-character"><a class="anchor" href="#truebackspace-in-insert-mode-in-vi-doesn-t-erase-the-character"></a>Backspace in insert mode in vi doesn&#8217;t erase the character</h5>
+<div class="paragraph">
+<p>Here is the simplest solution.
+Open a terminal, go to home directory and type</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>vi .vimrc</pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+maybe use <code>.exrc</code> instead
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>a new file open now add these lines to the file and exit by saving</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>$ set nocompatible
+$ set backspace=2</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="truetips"><a class="anchor" href="#truetips"></a>1.4.10. Tips</h4>
+<div class="literalblock">
+<div class="content">
+<pre>Copy a file to the clipboard:</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>$ xclip -selection clipboard &lt; ~/.ssh/id_rsa.pub</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>sq 2000</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>gvadmin@VB-ubuntu-18:~/work$</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>sudo mount -t cifs //10.36.groups/Interfaces/Projets/Tools $HOME/mnt/toolchain -o user=ianc,domain=One</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Password for ianc@//10.36.40.126/groups/Interfaces/Projets/Tools:  <strong><strong></strong><strong></strong></strong><strong>*</strong></p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="truemarvell-toolchains"><a class="anchor" href="#truemarvell-toolchains"></a>1.4.11. Marvell toolchains</h4>
+<div class="paragraph">
+<p>Two separate toolchains must be installed:<br></p>
+</div>
+<div class="paragraph">
+<p>The following toolchain is used only for u-boot compilation :  \\ca-ops-data\groups\Interfaces\Projets\Tools\Marvell\Toolchain\armv7-marvell-linux-gnueabi-hard-4.6.4_64K_i686_20160226.tar.bz2
+The following toolchain is used for building all other packages : \\ca-ops-data\groups\Interfaces\Projets\Tools\Marvell\Toolchain\armv7-marvell-linux-gnueabihf-hard-5.2.1_i686_20151110.tar.xz</p>
+</div>
+<div class="paragraph">
+<p>$ sudo mkdir /opt/marvell
+$ sudo tar xvf armv7-marvell-linux-gnueabi-hard-4.6.4_64K_i686_20160226.tar.bz2 -C /opt/marvell/
+$ sudo tar xvf armv7-marvell-linux-gnueabihf-hard-5.2.1_i686_20151110.tar.xz -C /opt/marvell/</p>
+</div>
+<div class="paragraph">
+<p>$ sudo apt install subversion          # for gdb pretty-print</p>
+</div>
+<div class="paragraph">
+<p>Git LFS</p>
+</div>
+<div class="paragraph">
+<p>The FPGA git repository requires the Git LFS module to be installed in your local Git installation.</p>
+</div>
+<div class="paragraph">
+<p>Follow the guide from the Github&#8217;s project page. From the Quick Install section of the PackageCloud.io install link:</p>
+</div>
+<div class="paragraph">
+<p>Git LFS quick install
+$ curl -s <a href="https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh" class="bare">https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh</a> | sudo bash
+$ sudo apt-get install git-lfs                 # This part is missing from the guide
+$ git lfs install</p>
+</div>
+<div class="paragraph">
+<p>the two toolchain files required are</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>rmv7-marvell-linux-gnueabi-hard_i686_64K_Dev_20131002.tar.bz2</p>
+</li>
+<li>
+<p>armv7-marvell-linux-gnueabihf-hard-5.2.1_i686_20151110.xz</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>sudo nano /etc/resolv.conf
+was
+nameserver 127.0.0.53
+options edns0
+search Research.Quantel</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2022-02-02 15:46:07 GMTST
+</div>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.9.1/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.9.1/highlight.min.js"></script>
+<script>hljs.initHighlighting()</script>
+</body>
+</html>

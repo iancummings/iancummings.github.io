@@ -21,6 +21,7 @@
 == Help
 === Epson
 * link:https://epson.com/Support/Printers/All-In-Ones/ET-Series/Epson-ET-8550/s/SPT_C11CJ21201[Support / Printers / All-In-Ones / ET Series / Epson ET-8550]
+** Linux; see the link:link/linux-mint.html[Linux Mint] page
 
 * link:https://support.epson.net/manu/red[Cybersecurity Enhancement Supplementary Guide] and link:security-manual.pdf[here]
 

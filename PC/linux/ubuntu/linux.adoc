@@ -1,0 +1,1308 @@
+//:stylesheet: doc-gv.css
+
+:toc: left
+:toclevels: 6
+:toc-title: Contents
+
+:imagesdir: ./images
+include::../custom-attributes.adoc[]
+:numbered:
+:sectnumlevels: 6
+
+= Ubuntu/bash/etc
+:!Author:    Ian Cummings
+:Date:      January 2023
+:Revision:  V0.1
+
+== The Manual
+https://www.gnu.org/software/bash/manual/bash.html
+
+== Keyboard shortcuts
+
+* copy/paste text +
+** *CTRL + SHIFT + C*
+** *CTRL + SHIFT + V* or +
+*SHIFT & INSERT*
+
+== Cheat Sheet
+See link:terminal-cheat-sheet.pdf[here]
+
+== Vi
+
+To move your cursor:
+H = Left, J = Up, K = Down, L = Right
+
+Once you have your cursor positioned you can delete text as follows:
+|====
+| x |Deletes the character under the cursor
+| X | Deletes the character before the cursor
+|dw| Deletes from the cursor to the next word
+|dd| Deletes the line the cursor is on.
+|====
+
+To enter text, you can use one of the text entry modes.
+|====
+|a |Adds text to the right of the cursor
+|A |Adds text to the end of the current line
+|i |Adds text to the left of the cursor
+|I |Adds text to the beginning of the current line
+|o |Opens a new line below the current line and places you in text entry mode
+|O| Opens a new line Above the current line and places you in text entry mode
+|====
+
+To exit Text entry mode, and return to the Command mode, use Esc.
+
+To Undo changes: (A student favorite)
+|====
+|u |Undo the last command entered
+|U |Undo all changes to the ** current line**
+|====
+
+=== Save/Quit:
+|====
+|:w |Writes (Saves) the file and remains open 
+|:wq |Writes (Saves) the file and exits VI
+|:q |Quits (Exits) if you've made no changes
+|:q! |Quits (Exits) without saving changes
+|ZZ |Writes (Saves) the file and exits VI (same as :wq)
+|====
+
+=== Backspace in insert mode in vi doesn't erase the character
+
+Here is the simplest solution.
+Open a terminal, go to home directory and type
+
+ vi .vimrc
+ 
+NOTE: maybe use `.exrc` instead
+ 
+a new file open now add these lines to the file and exit by saving
+
+ $ set nocompatible
+ $ set backspace=2
+ 
+=== Goto line
+If you know the line number before you start vi, then:
+
+  vi +<lineNumber> file.ext
+  
+While in the editor, you can type the command mode character and then the line number:
+
+ :<lineNumber>
+ 
+or use the number as a multiplier in the normal way for the _goto_ command:
+
+ <lineNumber>G
+ 
+where 'G' is upper case G.
+
+=== Show line numbers
+
+ :set number
+
+=== Search
+* Press `/`
+* Type the search pattern
+* Press `Enter` to perform the search
+* Press `n` to find the next occurrence or `N` to find the previous occurrence
+
+==== Whole word
+To search for a whole word, start the search by pressing `/` or `?`, type `\<` to mark the beginning of a word, enter the search pattern, type `\>` to mark the end of a word, and hit `Enter` to perform the search.
+
+For example, to search for “gnu” you would use `/\<gnu\>`
+
+==== Current word
+You can also search for a whole word by moving the cursor to the word and pressing `\*` (asterisk) to search forwards or `\#` (hash) to search backwards. To find the next match press `*` or `#` again.
+
+==== Search history
+Vim keeps track of all the search operations you made in the current session. To browse the search history, press `/` or `?` and use the arrow up/down keys to find a previous search operation. To run the search, simply press `Enter`. You can also edit the search pattern before performing the operation.
+
+==== Case sensitivity
+By default, the search result is case sensitive; searching for “GNU” will not match “Gnu”.
+
+To ignore case type `:set ignorecase` or `:set ic` in the Vim command line. You can also set the ignore case to be a default option by adding the command in your `~/.vimrc` file.
+
+To change back to case match mode, type `:set noignorecase` or `:set noic`.
+
+Another way to force ignore case is to append `\c` after the search pattern. For example `/Linux\c` performs ignore case search. Uppercase `\C` after the pattern forces case match search.
+
+=== Delete line -> `dd`
+Can prefix with the number of lines to delete
+
+ <n>dd
+ 
+or give a range
+
+ :<start>,<end>d
+
+with special characters
+
+|====
+| `.` (dot) | current line
+| `$` | last line
+| `%` | all lines
+| `:.,$d | from current line to end of file
+| `:.,1d` | from current line to beginning of file
+|====
+
+containing a pattern
+
+ :g/<pattern>/d
+ 
+not containing the pattern
+
+ :g!/<pattern>/d
+ 
+Examples
+
+|====
+| `:g/foo/d` | Delete all lines containing the string “foo”. It also removes line where “foo” is embedded in larger words, such as “football”
+| `:g!/foo/d`  |Delete all lines not containing the string “foo”.
+| `:g/^#/d` | Remove all comments from a Bash script. The pattern `^#` means each line beginning with #
+| `:g/^$/d` | Remove all blank lines. The pattern `^$` matches all empty lines
+| `:g/^\s*$/d` | Remove all blank lines. Unlike the previous command, this also removes the blank lines that have zero or more whitespace characters (`\s*`)
+|====
+
+=== Open a file in a split Window
+
+ :sp <filename> - horizontal split
+ 
+ :vsp <filename>
+ or
+ :vs <filename> - vertical split
+
+== Shell Commands
+
+See link:https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html[here] for some help.
+
+* set OS date & time +
+ `$ sudo date --set "25 Sep 2013 15:00:00"`
+
+* show OS version +
+  `$ lsb_release -a`
+
+* set terminal wrap/nowrap +
+Two solutions; either +
+`$ setterm -linewrap off|on` +
+or  + 
+`$ tput rmam # linewrap off` +
+`$ tput smam # linewrap on`
+
+
+* Show running processes +
+  `$ ps aux`
+* command shell `history`
+CTRL-R and then type chars, right arrow to present as normal command
+To execute a numbered command
+
+ $ !<history-number>
+ 
+=== Alias
+
+[source,bash]
+----
+$ alias update="sudo apt-get update && sudo apt-get upgrade -y"
+----
+
+if needed permanently, put in `~/.bash_aliases` +
+then can `source ~/.bash_aliases`
+
+NOTE: aliases can also be in `~/.bashrc`
+
+
+=== Devices
+* Device space used +
+ `df -h`(uman-readable)
+* Disk usage by folder +
+ `du -h`(uman-readable)
+ add `-s` to give the total size used 
+* A list sorted by size +
+  `du -hsx /* | sort -rh | head -n 40` +
+  (maybe have to `sudo` this)
+
+=== Grep
+See link:https://man.openbsd.org/grep[man] +
+
+* grep recursively +
+ `$ grep -r "texthere" .`
+
+|====
+| -r | recursively
+| -l | only print the filenames of matching files +
+(and not the matching lines)
+| -n | prints the line number
+| -I | ignore binary files
+| -F | treat `search-term` as literal (not regex)
+| -w | The expression is searched for as a word (as if surrounded by ‘[[:<:]]’ and ‘[[:>:]]’
+| -B <n>, -A <n> | shown number of lines **B**efore or **A**fter the match
+| --color=always | force colours when piping through `less` +
+`grep -in <search> . \| less -r`
+| --exclude-dir=<dir> | exclude folders
+| --include='*.*' |
+| --exclude='*~' |
+|====
+
+==== Exclude pattern
+Generically to exclude a word:
+
+ grep -i -v branched
+
+
+and an example to exclude several words:
+
+ $ git tag | grep -i -vE 'release|branched|demo'
+
+
+==== Examples
+[bash]
+----
+clear &
+grep -rnI
+  --exclude="moc_*.cpp"
+  --exclude="Makefile*.*"
+  --exclude=*.map
+  -B 2 -A 4
+  "onLoadClientPreset"
+  sw/
+----
+
+==== with `find`
+[source,bash]
+
+----
+$find /path -type f -exec grep -l "string" {} \;
+----
+
+NOTE: to print filename use +
+... -exec bash -c 'grep -r "mystring" {} **&& echo {}**' \;
+
+
+WARNING: The above didn't seem to work, so use this:
+
+[source,bash]
+$ find sw/ -name '*.file-extention' -exec grep -i 'mystring' {} \;
+
+and to print the filename only (stopes after first match)
+
+[source,bash]
+$ find sw/ -name '*.pro' -exec grep -il 'networkconnection' {} \;
+
+or to print matching text _and_ filename:
+
+[source,bash]
+$ find sw/ -name '*.pro' -exec grep -iH 'networkconnection' {} \;
+
+NOTE: or use `+` at the end insted of the `\;` +
+`find / -iname 'runlevel' -exec ls -lah {}` +
+
+=== Find
+Generally:
+
+`find [path-to-search] -type [type] {-xtype [type]} -name [filename-to-find] [-ls]`
+
+  $ find / -iname <filename>
+  
+`iname` means case insensitive
+
+To remove read permission reports: +
+
+  $ find / -iname <filename> -print 2>/dev/null
+
+(this directs the std error stream to null)
+
+and wildcards:
+
+  $find . -name '*abcd*'
+
+
+
+|===
+| path-to-search | string
+| **.** | only current folder
+| **~/** | whole home tree
+| **/** | whole filesystem
+|===
+
+|===
+| type | type
+| **d** | folder
+| **f** | file
+| **l** | broken symbolic link
+|===
+
+NOTE: for broken symbolic links the following might be useful +
+`find /home/ianc -xtype l -delete`
+
+NOTE: so to search the whole filesystem for a file: +
+  `find / -iname <filename> -print`
+  
+TIP: to delete recursively files of a particular type: +
+ `find . -iname "*.ext" -type f -delete`
+ 
+==== find & -exec
+Typically it's
+
+  find <options> <filename> -exec <command> <placeholder> <delimeter>
+
+where
+
+* the `<command>` can be any usual one or `bash` if we want to execute a script
+* `<placeholder>` is `{}` and may be used multiple times if required
+* `<delimeter>` can be a semi-colon or a plus sign
+
+Any command that can be executed by our shell is acceptable here. +
+We should note that this isn’t our shell executing the command, rather we’re using Linux’s `exec` directly to execute the command. This means that any shell expansion won’t work here, as we don’t have a shell. Another effect is the unavailability of shell functions or aliases. +
+As a workaround for our missing shell functions, we can export them and call `bash -c` with our requested function on our file. For example
+
+[source,bash]
+----
+$ export -f mp3info
+$ find . -name "*.mp3" -exec bash -c "mp3info \"{}\"" \;
+----
+
+We need to provide the `find` command with a delimiter so it’ll know where our `-exec` arguments stop. As we don’t want our shell to interpret the semi-colon/plus sign, we need to escape it ("\;"). +
+If we use the semi-colon (`;`), the -exec command will be repeated for each result separately. On the other hand, if we use the plus sign (`+`), all of the expressions’ results will be concatenated and passed as a whole to the -exec command, which will run only once.
+
+[source,bash]
+----
+$ find . -iname <filename> -exec
+----
+
+
+==== find but excluding some path(s)
+From link:https://stackoverflow.com/questions/4210042/how-do-i-exclude-a-directory-when-using-find[stack overflow]
+
+[source,bash]
+----
+$ find build -not \( -path build/external -prune \) -name \*.js
+
+# you can also exclude multiple paths
+
+$ find build -not \( -path build/external -prune \) -not \( -path build/blog -prune \) -name \*.js
+----
+
+**Important Note**: the paths you type after -path must exactly match what find would print without the exclusion. If this sentence confuses you just make sure to use full paths through out the whole command like this: find /full/path/ -not \( -path /full/path/exclude/this -prune \) .... See note [1] if you'd like a better understanding.
+
+Inside \( and \) is an expression that will match exactly build/external (see important note above), and will, on success, avoid traversing anything below. This is then grouped as a single expression with the escaped parenthesis, and prefixed with -not which will make find skip anything that was matched by that expression.
+
+One might ask if adding -not will not make all other files hidden by -prune reappear, and the answer is no. The way -prune works is that anything that, once it is reached, the files below that directory are permanently ignored.
+
+This comes from an actual use case, where I needed to call yui-compressor on some files generated by wintersmith, but leave out other files that need to be sent as-is.
+
+Note [1]: If you want to exclude /tmp/foo/bar and you run find like this "find /tmp \(..." then you must specify -path /tmp/foo/bar. If on the other hand you run find like this cd /tmp; find . \(... then you must specify -path ./foo/bar.
+
+=== ls
+
+* Sort by date +
+  ls -lt -> add 'r' for reverse
+  
+=== tree
+Show files withing textual folder structure
+
+For example:
+[source,bash]
+----
+$ tree -L<evel> 2 -P <pattern> [<folder>]~/
+----
+
+[source,bash]
+----
+ianc@ianc-VirtualBox1:~/remotegit/qx_develop/sw$ tree -L 1 ~/
+/home/ianc/
+├── backup
+├── backup.zip
+├── build
+├── converted.png
+├── debug
+├── Desktop
+├── Documents
+├── Downloads
+├── favourites
+├── gitdiff.sh
+├── go
+├── lastKnownState_sdi.preset
+├── Music
+├── Pictures
+├── Public
+├── python-scripts
+├── qdebug.grep.out
+├── qtcreator-9.0.1
+├── remotegit
+├── scripts
+├── shared
+├── snap
+├── temp
+├── Templates
+├── Videos
+└── vmshare
+----
+
+
+
+
+
+=== wc
+word or line count
+
+ $ wc
+
+or +
+
+ $ wc -l
+ 
+=== watch (repeat a command every few seconds)
+[source,bash]
+----
+$ watch -n 2 df -h
+----
+This runs df -h every 2 seconds.
+Great for keeping an eye on disk usage, load, or log size changes.
+
+On minimal systems there is sometimes no 'watch'. In this case just do this:
+[source,bash]
+----
+$ while true; do df -h; sleep 2; done
+----
+
+tips
+
+* add `-d` to `watch` to highlight any changes
+* chop off the top two lines with the `-t` flag
+
+https://www.threads.com/@sysxplore?xmt=AQF0NZvD2wYu42OCLs9mAnBU9MswvxOIFN7UBrPO8E6stg
+
+=== Copying files
+
+==== To a remote device
+
+ scp [OPTION] [user@]SRC_HOST:]file1 [user@]DEST_HOST:]file2
+ 
+ -P - Specifies the remote host ssh port.
+ -p - Preserves files modification and access times.
+ -q - Use this option if you want to suppress the progress meter and non-error messages.
+ -C - This option forces scp to compresses the data as it is sent to the destination machine.
+ -r - This option tells scp to copy directories recursively.
+ 
+==== Copy file tree
+There are various ways, including `rsync`, `cpio`, `tar`, etc but for the `cp` command it's
+ 
+ cp -av /source/. /dest/
+
+'v' = verbose
+
+The `.` at end of the source path is a specific syntax that allows the copy of all files and folders, included hidden ones (i.e. incl. ones starting with dot).
+
+==== Copy/Move a file in a sub-folder without changing directories
+
+ $ cp ~/mydir/subdir/file1 ~/mydir/subdir/file2
+
+To do something like there are several approaches we can take.
+
+[source,bash]
+----
+$ cp ~/mydir/subdir1/{file1,file2}
+----
+
+and if they have the same extention (`.txt` for example) , we can simplify further
+
+[source,bash]
+----
+$ cp ~/mydir/subdir1/{name1,name2}.txt
+----
+
+We can test the line first using `echo`
+
+ $ echo cp ~/mydir/subdir1/{file1,file2}
+
+An alternative is to use a subshell, and cd inside that before retuning to the current shell
+
+ $ ( cd ~/mydir/subdir && cp file1 file2 )
+ 
+== Copy/Move a file from a sub-folder to the same sub-tree with a different root
+As above, but we just substitute the top of the path instead of the bottom
+
+[source,bash]
+----
+ianc@ianc-VirtualBox1:~/remotegit/qx_develop$ cp {../release_710,.}/sw/infrastructure/utility/video/ancillary/PayloadIdentifierBase.cpp
+
+'../release_710/sw/infrastructure/utility/video/ancillary/PayloadIdentifierBase.cpp' -> './sw/infrastructure/utility/video/ancillary/PayloadIdentifierBase.cpp'
+----
+
+==== rsync
+Generically:
+
+[source,bash]
+----
+$ rsync -av source/ destination
+----
+'v' = verbose
+
+The advantages of rsync are:
+
+1. After the initial sync, it will then copy only the files that have changed.
+2. You can use it over a network, convenient for files in $HOME, especially config files.
+
+
+----
+$ rsync -a --prune-empty-dirs --include '*/' --include '*.csv' --exclude '*' source/ target/
+----
+NOTE: use `-R` for recursive operation
+
+==== Zip
+Linux has zip now
+
+https://devconnected.com/how-to-zip-folder-on-linux/
+
+To archive a folder named “Documents” in a zip file named “temp.zip”.
+
+ $ zip [-r] temp.zip Documents
+ 
+copying .git folder for safety:
+
+ $ zip -r ~/backup/git-b1/b4-anc-inspector.zip .git
+ 
+===== Unzipping
+[source,bash]
+----
+$ unzip my_arch.zip 
+----
+
+If a folder was zipped (from its parent), then executing the above will put the zipped files back into the sub-folder.
+
+==== Foreground/Background
+
+  CTRL-Z / `fg`
+
+TIP: To copy just the file timestamps from one file to another: +
+$ touch -r <original_file> <new_file>
+
+=== System Resources
+
+==== Network
+
+Show connected network endpoints
+
+[source,bash]
+----
+$ ss -tulpn
+----
+
+
+==== lscpu
+More of a general "system info" command
+
+==== top 
+[small]#(lots of info link:https://phoenixnap.com/kb/top-command-in-linux[here])# +
+
+* start with `-H` option to display individual threads instead of a sum of all threads in each process. +
+* start with `-U` [username] +
+* start with `-d [secs.tenths]` to set the display update interval
+
+While running, you can type +
+
+* *U* - only chosen user processes +
+* *Shift - I* +
+By default, top displays this as a percentage of a single CPU. On multi-core systems, you can have percentages that are greater than 100%. For example, if 3 cores are at 60% use, top will show a CPU use of 180%. You can toggle this behaviour by hitting Shift+i while top is running to show the overall percentage of available CPUs in use.
+* *1* allows you to see individual statistics for each CPU core
+* press *T* to show bar graphs
+* press *C* to show command line rather than process name
+* press *SHIFT - V* to show heirachy
+* press *I* to show only active processes
+
+TIP: start with `top -H -d 0.5`, then press `I`, `1`, `T`
+
+
+=== Deleting / removing files
+
+==== dot files
+
+The straightforward way is:
+
+    $ rm -rf .*
+    
+but this then tries to delete "." and ".." which is not good. It usually fails, but this is safer as it insists on files with at least two characters after the dot. It might miss some files but maybe they can be tidied up manually.
+
+ $ rm .??*
+ 
+An alternative is to set
+
+ GLOBIGNORE='.:..:*/.:*/..'
+ 
+which matches `*` to all files, including dot files, but excluding `.` and `..`
+
+TIP: to delete recursively files of a particular type use `find`. Check the results first with +
+  `find . -iname "\*.ext" -type f` +
+and then +
+ `find . -iname "*.ext" -type f -delete`
+
+=== Change hostname
+The procedure to change the computer name on Ubuntu 18.04 LTS:
+
+Type the hostnamectl command :
+
+ sudo hostnamectl set-hostname newNameHere
+
+Delete the old name and setup new name.
+Next Edit the /etc/hosts file:
+
+ sudo nano /etc/hosts
+
+Replace any occurrence of the existing computer name with your new one.
+Reboot the system to changes take effect:
+
+ sudo reboot
+
+=== Test connected devices
+
+----
+root@qx-020137:~# evtest
+No device specified, trying to scan all of /dev/input/event*
+Available devices:
+/dev/input/event0:	gpio-keys
+/dev/input/event1:	PixArt USB Optical Mouse
+/dev/input/event2:	Dell Dell USB Keyboard
+Select the device event number [0-2]: 
+
+----
+
+or simpler, try
+
+----
+$ cat /proc/bus/input/devices
+----
+
+=== Networking
+
+==== Useful terminal commands
+
+[source,bash]
+----
+$ ls /sys/class/net/
+
+$ ifconfig
+
+$ ip link show
+
+$ nmcli device status
+
+$ netstat -i
+
+$ 
+
+----
+
+=== Storage
+==== Space on a device
+
+ df -h --total
+ 
+=== Timing shell commands
+
+[source,bash]
+----
+#!/bin/bash
+start=`date +%s`
+
+sleep 1
+
+end=`date +%s`
+runtime=$((end-start))
+echo "took" $runtime "seconds"
+----
+ 
+== Shell Scripting
+
+[source,bash]
+----
+if [ $# -eq 0 ]         #<1>
+  then
+    scp ~/vmshare/downloads/70PJ-packages/70pj-upgrade-7.2.0-dev.bin root@lpx-000011:/home/transfer/upgrade/
+  else
+    scp ~/vmshare/downloads/70PJ-packages/$1 root@lpx-000011:/home/transfer/upgrade/
+fi
+----
+<1> tests the _number_ of arguments
+
+[source,bash]
+----
+if [ -z "$1" ]      #<2>
+  then
+    echo "No argument supplied"
+fi
+----
+<2> tests the _value_ of the argument
+
+ 
+== Edit PATH
+
+Edit .bashrc in your home directory and add the following line:
+
+ export PATH="/path/to/dir:$PATH"
+
+You will need to source your `.bashrc` or logout/login (or restart the terminal) for the changes to take effect. To source your `.bashrc`, simply type
+
+ $ source ~/.bashrc
+ 
+=== Diff
+ 
+== Startup
+
+== Runlevels
+(see link:https://en.wikipedia.org/wiki/Runlevel[Wikipedia])
+|====
+|ID|  Name|                               Description
+|0 | Halt|                               Shuts down the system.
+|1|   Single-user Mode|                   Mode for administrative tasks.
+|2|   Multi-user Mode |                   Does not configure network interfaces and does not export networks services.
+|3|   Multi-user Mode with Networking|    Starts the system normally.
+|4|   Not used/User-definable|            For special purposes.
+|5|   Start the system normally with with GUI | As runlevel 3 + display manager.
+|6|   Reboot        |                     Reboots the system.
+|====
+
+Another useful article can be found link:https://www.alibabacloud.com/blog/understanding-and-changing-runlevels-in-systemd_594551[here]
+
+=== Services started at boot
+There are several apps that can help: `systemctl`, `initctl`, and `chkconfig`. +
+These may not be installed in minimal systems, and so you can see the services started/stopped at each runlevel by looking in /etc/rc*.d where * is usually 5 for a normal startup.  `S` means start, `K` means kill.
+
+(from the web) +
+
+_So, each of the rcN directories contains symbolic links to the scripts that should be run at that runlevel. All the actual scripts are normally in the /etc/init.d directory:_
+ 
+ $ ls -l /etc/rc5.d/S22cron
+ lrwxrwxrwx 1 root root 14 Jan 14  2013 /etc/rc5.d/S22cron -> ../init.d/cron
+ 
+_**Symbolic link naming**_ +
+_A symbolic link whose name begins with an S will be started at the runlevel in question while those whose name begins with K will be killed. Notice that all the links in rc6.d, the reboot runlevel, start with K. That's because they should all be stopped for a reboot and nothing should be started._ +
+
+_The numbers after the initial letter refer to the running order of the linked scripts. Those with smaller numbers will be run before those with higher numbers. So, in your specific example, S23ntp will be run (started in this case) before S24dovecot._
+
+== Reboot/Poweroff
+To reboot, use any one of the following commands:
+
+**sudo reboot**
+
+**sudo shutdown -r now **This will perform a system shutdown in a proper way and then reboot the computer.
+
+**sudo init 6 **
+
+To shut down, use any one of the following commands:
+
+**sudo poweroff**
+
+**sudo shutdown -h now **This will perform a system shutdown in a proper way. You can also specify a timer (in seconds), instead of the word "now", for example: shutdown -h -t 30. This will bring the computer down in 30 seconds.
+
+**sudo halt** is another way to shutdown.
+
+**sudo init 0**
+
+In a remote shell on a qx:
+
+`reboot & exit`
+
+== Hard Drives
+
+=== Where's the space gone?
+
+ df -H
+ 
+ du -h -d=1 <folder>
+ 
+==== Phabrix Related
+
+ $ quota -vs
+ 
+ $ ncdu -x ~/
+ 
+NOTE: To check QTCreator & docker image usage, run `ncdu` when logged on to mrflibble.
+
+=== Useful commands
+
+  lsblk
+  
+  (sudo) parted -l
+  
+
+=== Mounting devices
+
+* Typing `mount` by itself will show all mounts. +
+* Typing `sudo mount -a` will ensure all mounts that are declared are mounted (in case one has failed for some reason).
+* Typing `sudo umount -lf <filepath>` will try to unmount a path if it's stale for some reason. Not guaranteed.
+
+=== fstab
+(from https://help.ubuntu.com/community/Fstab[Fstab - Community Help Wiki (ubuntu.com)]) +
+
+`[Device] [Mount Point] [File System Type] [Options] [Dump] [Pass]`
+
+|====
+| **fields** | **description**
+| <device> | The device/partition (by /dev location or UUID) that contain a file system.
+| <mount point> | The directory on your root file system (aka mount point) from which it will be possible to access the content of the device/partition (note: swap has no mount point). Mount points should not have spaces in the names.
+| <file system type> | Type of file system (see https://help.ubuntu.com/community/LinuxFilesystemsExplained[LinuxFilesystemsExplained]).
+| <options> | Mount options of access to the device/partition (see the man page for <tt style="margin: 0px; padding: 0px; border: 0px; font-weight: inherit; font-style: inherit; font-size: 13px; line-height: 1; font-family: monospace; text-align: left; vertical-align: baseline;">mount</tt>).
+| <dump> | Enable or disable backing up of the device/partition (the command __dump__). This field is usually set to 0, which disables it.
+| <pass num> | Controls the order in which __fsck__ checks the device/partition for errors at boot time. The root device should be 1. Other partitions should be 2, or 0 to disable checking.
+|====
+
+
+=== List all hard drives and partitions
+ sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL
+ 
+or
+
+  sudo fdisk -l
+  
+=== Chkdsk / fsck
+`fsck` itself will not help you find bad sectors, worse still, if there are a lot of bad sectors it can damage your data even more. Use it only when the disk is healthy.
+
+It's generally difficult to check a partition that's mounted, you can try
+
+ e2fsck -c
+ 
+or Gnome disks
+
+or badblocks
+
+  sudo badblocks -b 4096 -c 4096 -s /dev/sda5
+
+== Experienced an internal error
+`/var/crash`
+
+=== How to disable Apport error-reporting system in Ubuntu
+
+However, you can disable the error-reporting system following the steps:
+
+1. Run the command +
+sudo gedit /etc/default/apport
+
+2. Change the value of the "enabled" parameter from "1" to "0"
+
+3. Save changes
+
+== Symlinks
+This works for files or folders
+
+`ln -s [Source_File_Path] [Symbolic_Link_Path]`
+
+`ln -s [Source_Directory_Path] [Symbolic_Link_Destination_Path]`
+
+`ln -s <path/to/real/file-or-folder> <symlink path>`
+
+Add the `-f` option in the `ln` command to overwrite the already created symbolic link forcefully.
+
+link:https://linuxhint.com/create_symbolic_link_ubuntu/#:~:text=Ubuntu%20users%20utilize%20the%20%E2%80%9Cln,to%20create%20a%20soft%20link.[How to create symbolic links in Ubuntu (linuxhint.com)]
+
+=== Example
+To create a symlink at `/usr/bin/bar` which references the original file `/opt/foo`, use:
+
+[source,bash]
+----
+$ ln -s /opt/foo /usr/bin/bar
+----
+
+You would need to apply the above command as root (i.e. with sudo).
+
+== System Crashes etc
+
+The logs are in `/var/crash`.
+
+The command `journalctl` displays the logs in various ways
+
+|===
+| `journalctl --list-boots` | show the boots time & date
+| `journalctl -b <boot-run-number> -e | show logs for boot number as displayed from --list-boots
+| `journalctl -b -1 -e` | show the previous boot (boot num = -1)
+| 
+|===
+
+== Mounting Foreign Filesystems
+We can use CIFS protocol. Here's an example:
+
+`$ sudo mount -o domain=one,username=ianc,password="password" -t cifs //10.162.64.133/views $HOME/mnt`
+
+More specifically for write access:
+
+ $ sudo mount -t cifs -o username=ianc,password="*************",
+ uid=$(id -u),gid=$(id -g)
+ //path/to/fileshare
+ local-mnt/
+ 
+ $ sudo mount -t cifs -o username=ianc,password="***********",uid=$(id -u),gid=$(id -g) //10.162.64.133/shared /mnt/xfer
+ 
+
+== Borders Around Terminals
+1.  Make a file `~/.config/gtk-3.0/gtk.css`
+2.  Add the line `decoration { border: 1px solid gray; background: gray; }`
+3.  Reboot or log out+log in
+
+== Upgrading apps
+
+=== apt-get
+==== Update and Upgrade
+The main difference is that `sudo apt-get update` fetches the latest version of the package list from your distro's software repository, and any third-party repositories you may have configured. In other words, it'll figure out what the latest version of each package and dependency is, but will not actually download or install any of those updates.
+
+The `sudo apt-get upgrade` command downloads and installs the updates for each outdated package and dependency on your system. But just running sudo apt-get upgrade will not automatically upgrade the outdated packages – you'll still have a chance to review the changes and confirm that you want to perform the upgrades.
+
+If you want to see which packages can be upgraded, run `apt list --upgradable`
+
+There are two options for `sudo apt-get upgrade` that may be useful:
+
+1. `--dry-run`
+1. `--yes`
+
+The `-dry-run` (alternatively, `-s` or `--simulate`) option simulates what would happen during the upgrade process, but doesn't actually change anything on your system. +
+The `--yes` (alternatively, `-y` or `--assume-yes`) option automatically answers yes to any prompts if it's safe to do so:
+
+==== What's the Difference Between apt-get and apt?
+`apt` is a more modern tool for installing and managing applications on Debian and Debian-based distros.
+
+For the most part, `apt` and `apt-get` can be used interchangeably, but the output from `apt` is generally more useful, and it includes some user-friendly features like a progress bar when installing packages.
+
+== NTP
+To see whether the daemon is running try
+
+ ntpstat
+ 
+or if that's not avalable
+
+  ntpq -pn
+  
+Of course you can always try
+
+  ls -l /proc | grep -i ntp
+
+=== Servers
+* 0.uk.pool.ntp.org
+
+== Chaining commands
+With the `&&` operator, you can chain multiple commands together like this:
+
+[source,bash]
+----
+sudo apt-get update && sudo apt-get upgrade
+----
+
+ 
+The important thing to remember with the && operator is that the command after the operator only runs if the command before it is successful.
+
+== Networking
+
+=== Tcpdump
+
+  tcpdump -D // show interfaces
+
+  tcpdump -i(nterface) eth0
+
+  tcpdump -c(ount packets) 5 -i eth0
+
+  tcpdump -XX(hex & ascii) -i eth0
+
+  tcpdump -w(rite to file) 001.pcap -i eth0
+
+  tcpdump -r(ead from file) 001.pcap
+  
+=== NTP
+==== conf file
+
+ /etc/ntp.conf
+ 
+==== Polling Interval
+[small]#from manuals/web:# +
+NTP dynamically selects the optimal poll interval between the values of *minpoll* and **maxpoll**, which default to 64 and 1024 seconds respectively and are correct for most environments. This values can be set in /etc/ntp.conf (for ntp) or /etc/chrony.conf (for chrony).
+
+NTP dynamically varies this value as conditions change and requires several days of continuous operation to converge on an optimal adjustment value.
+
+The default values should be used for general servers on the Internet. With your own NTP servers, or if you have permission to poll some servers more frequently, setting these options for shorter polling intervals might significantly improve the accuracy of the system clock. The optimal polling interval depends mainly on two factors, stability of the network latency and stability of the system clock (which mainly depends on the temperature sensitivity of the crystal oscillator and the maximum rate of the temperature change).
+
+From man ntp.conf (ntp-4.2.6p5-29.el7_8.2) we have below definition:
+
+ minpoll
+ maxpoll
+ These options specify the minimum and maximum poll
+ intervals for NTP messages, in seconds as a power of two.
+ The maximum poll interval defaults to 10 (1024 s),
+ but can be increased by the maxpoll option to an upper
+ limit of 17 (36 h). The minimum poll interval defaults to 6 (64 s),
+ but can be decreased by the minpoll option
+ to a lower limit of 3 (8 s).
+
+==== Options
+* `-n` don't convert numbers to names
+
+== SED
+ sed OPTIONS... [SCRIPT] [INPUTFILE...]
+ 
+ $ sed 's/unix/linux/g' geekfile.txt
+ 
+ $ sed -i 's/abc/xyz/g' file*
+ 
+ $ grep -v \.git | xargs sed -i 's/<old>/<new>/g' 
+ 
+This worked ->
+
+[source,bash]
+----
+$ find . -type f -name '*.cpp' | xargs sed -i 's/QxConfigCore::aPictureControllersName(0)/QxConfigCore::aPictureControllerName()/g'
+----
+
+The `-i` means do an in-place edit.
+
+You can use this just to find the occurrences before doing the 
+ substitution
+
+[source,bash]
+----
+$ find . -type f -name '*.cpp' | xargs sed -n '/configCoreTree->aPictureController\./p'
+----
+
+the `-n` means don't print out the whole file contents.
+
+=== Match only words
+[source,bash]
+----
+$ sed 's/\<searchstring\>/replacestring/g' file
+
+----
+
+A `\<` will match a zero-length word boundary at the beginning of a word, and `\>` will do the same at the end of a word.
+
+The zero-length-ness of `\<` and `\>` means that they won't match any character in and of themselves, but forces the adjoining pattern to match on a word boundary.
+
+A word boundary is a point in a string where an alphanumeric character is adjacent to a non-alphanumeric character. 
+With GNU sed you may use `\b` in place of `\<` and `\>` (though it also understands `\<` and `\>`):
+
+[source,bash]
+----
+$ sed 's/\bsearchstring\b/OK/g' file
+----
+
+but BSD sed doesn't understand `\b`.
+
+=== De-duplicate lines
+
+[source,bash]
+----
+$ find . -type f -name '*.cpp' | xargs sed -i '$!N; /^\(.*\)\n\1$/!P; D'
+----
+
+Some handy one liners can be found https://edoras.sdsu.edu/doc/sed-oneliners.html[here] or locally link:sed-one-liners.html[here]
+
+== Debugging GDB
+The `dprintf` command is a handy thing that allows you to effectively added logging statements to your code without recompiling.
+
+https://www.heinrichhartmann.com/blog/dynamic-tracing-with-gdb.html
+
+== Perf
+=== See what one thread is doing
+[source,bash]
+----
+$ perf record -g -p <pid|tid>
+----
+or
+[source,bash]
+----
+$ perf record -g -p$(pgrep qx_server)
+----
+
+
+then (resize window first)
+
+[source,bash]
+----
+$ perf report
+----
+
+=== "top"
+[source,bash]
+----
+$ perf top
+----
+
+then find qx_server for example and select/enter, then "Zoom into..."
+
+=== Variations
+https://dev.to/franckpachot/linux-perf-top-basics-understand-the-316l
+
+https://man7.org/linux/man-pages/man1/perf-top.1.html
+
+|===
+| option | meaning
+
+| `-F<n>` | sample frequency
+| `-d<n>` | display frequency +
+same as below
+| `--delay=<n>` | number of seconds to delay between refreshes
+| `-K` | don't show kernel symbols
+| `-g` | record the call stack +
+-> shows execution in the function itself (self) +
+and called functions (children)
+| 
+| `-v` | verbose
+| `-a` | all cpus
+| `sleep 30` |
+|===
+
+This is the caller breakdown which can also be displayed with perf report +
+`--call-graph ,,,,caller`
+
+We can also display it with breakdown on callee: by changing the call graph order as +
+`perf report --call-graph ,,,,callee`
+
+
+Specify the process on entry:
+[source,bash]
+----
+# perf top -p$(pgrep qx_server) -K
+----
+
+[source,bash]
+----
+# perf record -F100 -g --delay=5 -v -p $(pgrep -d, a.out) -a sleep 30
+# perf report | cat
+----
+
+
+== Tips
+
+=== Pretty Format a JSON file
+[source,bash]
+----
+$ cat New-.preset | python -m json.tool > pretty.json
+----
+
+or from stackoverflow:
+
+jq is a lightweight commandline JSON processor and works well! for this you need to install jq with the command below(if you are using apt package manager).
+
+ sudo apt-get install jq
+
+Below command will pretty json to a new file.
+
+  jq '.' non-pretty.json > pretty.json
+
+Also we can filter the json with jq, I found it to be very helpful while working with large geojson files, for instance below command will save only properties of first feature.
+
+ jq '.features[0].properties' geojson_file.json > pretty.json
+
+=== Copy a file to the clipboard:
+ 
+ $ xclip -selection clipboard < ~/.ssh/id_rsa.pub
+ 
+=== `find` files created today
+ $ find . -mtime -1 -type f -print
+ 
+=== List the contents of a tar.bz2 file on Linux/Unix
+To list the contents of a tar.bz2 file use GNU/tar command as follows:
+[source,bash]
+----
+$ tar -jtvf {file-name.tar.bz2}
+$ tar -jtvf file-name.tar.bz2 | less
+$ tar --bzip2 --list --verbose --file={file-name.tar.bz2}
+----
+
+=== Tree folder display, if you have no 'tree'
+ $ ls -R | grep ":$" | sed -e 's/:$//' -e 's/[^-][^\/]*\//--/g' -e 's/^/   /' -e 's/-/|/'
+ 
+=== Change terminal window title
+Create a function in ~/.bashrc:
+
+[source,bash]
+----
+function set-title() {
+  if [[ -z "$ORIG" ]]; then
+    ORIG=$PS1
+  fi
+  TITLE="\[\e]2;$@\a\]"
+  PS1=${ORIG}${TITLE}
+}
+----
+
+Then use your new command to set the terminal title. It works with spaces in the name too
+
+ set-title my new tab title
+ 
+It is possible to subsequently use `set-title` again (original PS1 is preserved as ORIG).
+
+=== Show USB devices
+ $ lsusb
+ 
+=== Tree display in Ubuntu
+Use an app called `dconf editor`. This is a low-level configuration system meant to provide a backend to the GNOME settings on platforms that don’t already have configuration storage systems.
+
+1. Install
+
+ $ sudo apt-get update
+ $ sudo apt-get install dconf-editor
+ 
+2. Launch dconf Editor from the ‘Activities’ menu. +
+
+WARNING:  Pay attention when inside the dconf editor. Any accidental changes may make undesirable changes to the Ubuntu settings. 
+
+[start=3]
+3. Carefully navigate into /org/gnome/nautilus/list-view/ and turn ON use-tree-view setting:
+
+=== Create a long folder path
+
+[source,bash]
+----
+$ mkdir -p "$(dirname "/home/debug_feature_flags/ENABLE_CORE_DUMPS")"
+----
+Relies on the `-p` switch:
+
+  -p, --parents
+  no error if existing, make parent directories as needed
+
+You can then do the following to create the file itself
+
+[source,bash]
+----
+$ touch /home/debug_feature_flags/ENABLE_CORE_DUMPS
+----
+
+== MMap
+
+See the man page link:https://man7.org/linux/man-pages/man2/mmap.2.html[here]
+
+#include <sys/mman.h>
+
+ int munmap(void addr[.length], size_t length);
+ 
+ void *mmap(void addr[.length],     #<1>
+     size_t length,
+     int prot,
+     int flags,
+     int fd,
+     off_t offset);
+
+`mmap()` creates a new mapping in the virtual address space of the calling process.  The starting address for the new mapping is specified in `addr`. The `length` argument specifies the length of the mapping (which must be greater than 0).
+
+NOTE: the function returns user space address
+
+The `munmap()` system call deletes the mappings for the specified
+address range, and causes further references to addresses within
+the range to generate invalid memory references.  The region is
+also automatically unmapped when the process is terminated.  On
+the other hand, closing the file descriptor does not unmap the
+region.
+PROT
+
+  
+RETURN VALUE +
+On success, `mmap()` returns a pointer to the mapped area.  On
+error, the value `MAP_FAILED` (that is, (void *) -1) is returned,
+and errno is set to indicate the error.
+
+On success, `munmap()` returns 0.  On failure, it returns -1, and
+errno is set to indicate the error (probably to `EINVAL`).
+
+After the mmap() call has returned, the file descriptor, fd, can be closed immediately without invalidating the mapping.
+
+== Troubleshooting
+
+=== Warning: the ECDSA host key for 'myserver' differs from the key for the IP address 'ip.ip.ip.ip'
+
+Remove the cached key for 192.168.1.123 on the local machine:
+
+ ssh-keygen -R ip.ip.ip.ip
+ 

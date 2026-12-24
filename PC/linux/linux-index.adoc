@@ -7,6 +7,9 @@
 
 = Linux
 
+== Help
+See link:ubuntu/linux.html[here] for the cheatsheet I developed at Phabrix
+
 == Install Brave on Ubunu etc
 
 https://brave.com/linux/
@@ -119,6 +122,13 @@ function set-title() {
   PS1=${ORIG}${TITLE}
 }
 ----
+
+== Linux Mint Installation
+See link:linux-mint.html[here]
+
+== Fedora
+
+* link:fedora-silverblue.html[Fedora Silverblue]
 
 == Useful Commands
 

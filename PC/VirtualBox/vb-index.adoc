@@ -1,0 +1,25 @@
+//:stylesheet: doc-gv.css
+
+:toc: left
+:toclevels: 6
+:toc-title: Contents
+
+:imagesdir: ./images
+include::../custom-attributes.adoc[]
+:numbered:
+
+= VirtualBox
+:!Author:    Ian Cummings
+:Date:      January 2023
+:Revision:  V0.1
+
+== "Host and" keys
+* *H* +
+ACPI shutdown
+* *F* +
+Switch between full screen and windowed mode
+
+== Dev Machine Setup
+See link:dev-machine-setup.html[here]
+
+

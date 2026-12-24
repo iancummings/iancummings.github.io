@@ -12,11 +12,57 @@
 == XPS17
 link:xps17.html[XPS 17 Info]
 
+== Gilli's HP Laptop
+
+== XGV Laptop
+
+== Rufus
+See link:rufus.html[here]
+
+== VirtualBox
+See link:vb-index.html[here]
+
 == Windows^TM^
 
 * link:windows-generally.html[Generally]
 * link:windows-11.html[Windows 11]
 * link:xcopy.html[Using xcopy]
+
+== CDEx Settings
+
+
+What Each VBR Number Produces
+
+----
+VBR Setting	Typical Average Bitrate	Legacy LAME Preset	Best Use Case
+VBR 0	~240–248 kbps	--preset extreme	Archiving or critical listening on high-end audio gear
+VBR 1	~214–220 kbps	—	Near-maximum quality with slightly smaller files than V0
+VBR 2	~185–190 kbps	--preset standard	Recommended sweet spot: Virtually indistinguishable from the original CD for most listeners
+VBR 3	~166–170 kbps	--r3mix	High-quality everyday listening while saving a bit more space
+VBR 4	~145–160 kbps	--preset medium	Portable devices or noisy environments (like commuting)
+VBR 5	~121–130 kbps	—	Casual listening when storage space is tight
+VBR 6	~104–120 kbps	—	Acceptable quality for basic portable playback
+VBR 7–9	~70–93 kbps	—	Spoken word, podcasts, or audiobooks (music will sound noticeably compressed and lose high frequencies)
+----
+
+In CDex's encoder tab, you will see two separate quality dropdowns that are easy to confuse:
+
+• VBR Quality (0–9): Controls the target bitrate/sound quality of the audio (listed above).
+• Quality (q=0 to q=9): Controls the algorithm speed/precision. Leaving this at High (q=2) or Normal (q=5) works best; setting q=0 makes encoding much slower without an audible benefit.
+
+For general music ripping, VBR 2 paired with VBR-New (or VBR-MTRH) gives the best balance of transparency and file size.
+
+=== Summary
+==== Audiobooks
+==== Music (General)
+==== Music (High Quality)
+• VBR Quality: VBR 0 (maximizes bitrate up to 320 kbps during complex horn sections and cymbal decays)
+• VBR Method: VBR-New (faster and uses LAME's improved psychoacoustic model)
+• Quality: High (q=2)
+• Mode: Joint Stereo (preserves full stereo separation while efficiently allocating bits to shared center-channel instruments like bass and drums)
+• Bitrate Min / Max: 192 kbps (Min) and 320 kbps (Max)
+
+
 
 == Printers
 === Epson ET-8550
@@ -45,3 +91,8 @@ Set-Content -Path 'C:\Users\yourname\Dropbox(Personal)\YourFileName.pdf' -Stream
 ----
 Clear-Content -Path 'C:\Users\yourname\Dropbox(Personal)\YourFileName.pdf' -Stream com.dropbox.ignored
 ----
+
+== Miscellaneous
+
+=== Hash of file on Windows
+certutil -hashfile "C:\Users\YourName\Downloads\file.zip" SHA256
