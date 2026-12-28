@@ -1,0 +1,18 @@
+:toc: left
+:toclevels: 6
+:toc-title: Contents
+:sectnums: 6
+
+:imagesdir: ./images
+
+= ssh
+
+== Linux
+
+=== Reporting
+
+==== Is ssh server installed?
+
+==== Is ssh server running?
+
+==== is (UFW) firewall configured

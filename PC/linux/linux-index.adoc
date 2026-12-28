@@ -1,7 +1,7 @@
 :toc: left
-:toclevels: 3
+:toclevels: 6
 :toc-title: Contents
-:sectnums:
+:sectnums: 6
 
 :imagesdir: ./images
 
@@ -136,6 +136,9 @@ See link:linux-mint.html[here]
 
 * free heap space: 
 `$ free -h`
+
+== ssh
+See link:ssh.html[here]
 
 == Troubleshooting
 
